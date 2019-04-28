@@ -1,9 +1,9 @@
 import React from "react";
 
 // core components
-import Wizard from "components/Wizard/Wizard.jsx";
-import GridContainer from "components/Grid/GridContainer.jsx";
-import GridItem from "components/Grid/GridItem.jsx";
+import Wizard from "components/Theme/Wizard/Wizard.jsx";
+import GridContainer from "components/Theme/Grid/GridContainer.jsx";
+import GridItem from "components/Theme/Grid/GridItem.jsx";
 
 const steps = [];
 
