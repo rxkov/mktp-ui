@@ -3,6 +3,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import MuiDatatable from 'base/components/common/tables/MuiDatatable';
 import { withSnackbar } from 'notistack';
+import { AddToolbar } from 'base/components/common/tables/Toolbar';
 
 class Datatable extends React.Component {
   render = () => {
@@ -24,15 +25,15 @@ class Datatable extends React.Component {
       },
       customToolbar: () => {
         return (
-          <>
-            {Object.values(this.props.toolbars).map(Tool => (
-              // eslint-disable-next-line react/jsx-key
-              <Tool />
-            ))}
-          </>
+          <AddToolbar
+            title="Adicionar Item"
+            onClick={this.props.fnOpen}
+            aria-owns="add-menu"
+            aria-haspopup="true"
+          />
         );
       },
-      onRowsDelete: rowsDeleted => this.props.onRowsDelete(rowsDeleted)
+      onRowsDelete: rowsDeleted => this.props.fnRowsDelete(rowsDeleted)
     };
     const columns = [
       {
@@ -68,9 +69,8 @@ class Datatable extends React.Component {
 
 Datatable.propTypes = {
   data: PropTypes.any.isRequired,
-  onRowsDelete: PropTypes.func.isRequired,
-  enqueueSnackbar: PropTypes.func.isRequired,
-  toolbars: PropTypes.array.isRequired
+  fnRowsDelete: PropTypes.func.isRequired,
+  fnOpen: PropTypes.func.isRequired
 };
 
 export default withSnackbar(Datatable);
