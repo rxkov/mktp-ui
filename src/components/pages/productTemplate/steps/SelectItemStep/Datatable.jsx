@@ -5,7 +5,6 @@ import { withSnackbar } from 'notistack';
 import { withStyles } from '@material-ui/core/styles';
 //Common components
 import MuiDatatable from 'components/common/tables/MuiDatatable';
-import { AddToolbar } from 'components/common/tables/Toolbar.jsx';
 //core
 import TemplateItemSelect from './TemplateItemSelect';
 
