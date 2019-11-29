@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import PropTypes from 'prop-types';
 import Button from '@material-ui/core/Button';
 import { makeStyles } from '@material-ui/core/styles';
@@ -11,6 +11,7 @@ import TextField from '@material-ui/core/TextField';
 import ReactNumberFormat from 'react-number-format';
 import { generatePriceRange } from './GeneratePriceQty.js';
 import { addPriceRange } from 'store/ducks/price';
+import { getPriceTableById } from 'store/ducks/priceTable';
 
 const useStyles = makeStyles(theme => ({
   container: {
@@ -31,6 +32,9 @@ const GeneratePriceQty = ({ onClose, enqueueSnackbar, priceTableId }) => {
   const [maiorMargemVenda, setMaiorMargemVenda] = useState('');
   const [menorMargemVenda, setMenorMargemVenda] = useState('');
   const dispatch = useDispatch();
+  const priceTable = useSelector(store =>
+    getPriceTableById(priceTableId, store)
+  );
   const handleClose = () => onClose();
   const handleSubmit = () => {
     const prices = generatePriceRange(
@@ -38,7 +42,7 @@ const GeneratePriceQty = ({ onClose, enqueueSnackbar, priceTableId }) => {
       menorMargemVenda.floatValue,
       maiorMargemVenda.floatValue
     );
-    const unit = 'quantidade';
+    const { unit } = priceTable;
     dispatch(addPriceRange(prices, unit, priceTableId, enqueueSnackbar));
     handleClose();
   };
